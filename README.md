@@ -1,6 +1,20 @@
+![HT Header Poster](assets/poster.jpg)
+
 # Shopify Sections — HT Header (`ht-header.liquid`)
 
 Production-ready, zero-dependency Online Store 2.0 header section for Shopify (works in Dawn, Horizon, and any OS 2.0 theme).
+
+## Live Storefront Screenshots
+
+### Desktop Header & Product Hover Mega Menu
+| Desktop Header | Product Hover Mega Menu |
+|---|---|
+| ![Desktop Header](assets/header-desktop.png) | ![Product Hover Mega Menu](assets/header-mega-menu.png) |
+
+### Cart Drawer & Mobile Experience
+| Slide-Out Cart Drawer | Mobile Header | Mobile Navigation Drawer |
+|---|---|---|
+| ![Cart Drawer](assets/header-cart-drawer.png) | ![Mobile Header](assets/header-mobile.png) | ![Mobile Drawer](assets/header-mobile-drawer.png) |
 
 ## Features
 - **Layout & Sticky Modes:** Logo left/center/right, inline or stacked menu, hamburger-on-all-screens mode, sticky always / scroll-up reveal, transparent over hero, shrink on scroll.
