@@ -26,7 +26,7 @@
 -%}
 
 <a class="ht-skip-link" href="#MainContent">
-  {{ 'accessibility.skip_to_text' | t | default: 'Skip to content' }}
+  Skip to content
 </a>
 
 <div
@@ -161,7 +161,7 @@
 
       {%- comment -%} Desktop Navigation {%- endcomment -%}
       {%- if s.layout_style != 'hamburger_all' and menu != blank -%}
-        <nav class="ht-nav" aria-label="{{ 'sections.header.menu' | t | default: 'Main navigation' }}">
+        <nav class="ht-nav" aria-label="Main navigation">
           <ul class="ht-nav__list" role="menubar">
             {%- for link in menu.links -%}
               {%- liquid
@@ -500,7 +500,7 @@
             type="search"
             name="q"
             class="ht-search-input"
-            placeholder="{{ 'general.search.search' | t | default: 'Search products, collections...' }}"
+            placeholder="Search products, collections..."
             autocomplete="off"
             data-ht-search-input
           >
@@ -534,7 +534,7 @@
     <div class="ht-drawer__overlay" data-ht-drawer-close></div>
     <div class="ht-drawer__panel">
       <div class="ht-drawer__head">
-        <span class="ht-drawer__title">{{ 'sections.header.menu' | t | default: 'Menu' }}</span>
+        <span class="ht-drawer__title">Menu</span>
         <button type="button" class="ht-icon-btn" data-ht-drawer-close aria-label="Close menu">
           <svg class="ht-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18"/>
