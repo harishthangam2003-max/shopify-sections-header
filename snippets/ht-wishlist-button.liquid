@@ -1,0 +1,96 @@
+{%- comment -%}
+  HT Wishlist Button Snippet
+  Usage: {% render 'ht-wishlist-button', product: product, show_label: false %}
+{%- endcomment -%}
+
+{%- if product != blank -%}
+  <button
+    type="button"
+    class="ht-wishlist-btn{% if class %} {{ class }}{% endif %}"
+    data-ht-wishlist-toggle
+    data-product-handle="{{ product.handle | escape }}"
+    aria-pressed="false"
+    aria-label="Add {{ product.title | escape }} to wishlist"
+  >
+    <svg class="ht-wishlist-btn__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+      <path d="M12 21s-7.5-4.6-9.5-9.2C.9 8.1 3.3 4.5 6.8 4.5c2 0 3.8 1 5.2 2.7 1.4-1.7 3.2-2.7 5.2-2.7 3.5 0 5.9 3.6 4.3 7.3C19.5 16.4 12 21 12 21z"/>
+    </svg>
+    {%- if show_label -%}
+      <span class="ht-wishlist-btn__label" data-ht-wishlist-label>Add to wishlist</span>
+    {%- endif -%}
+  </button>
+
+  <style>
+    .ht-wishlist-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      cursor: pointer;
+    }
+    .ht-wishlist-btn[aria-pressed="true"] .ht-wishlist-btn__icon {
+      fill: currentColor;
+    }
+    .ht-wishlist-btn:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  </style>
+
+  <script>
+  (function () {
+    if (window.__htWishlistInit) return;
+    window.__htWishlistInit = true;
+    var KEY = 'ht_wishlist_handles';
+
+    function read() {
+      try {
+        var raw = window.localStorage.getItem(KEY);
+        var arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+
+    function write(handles) {
+      try { window.localStorage.setItem(KEY, JSON.stringify(handles)); } catch (e) {}
+    }
+
+    function syncAll() {
+      var handles = read();
+      [].slice.call(document.querySelectorAll('[data-ht-wishlist-toggle]')).forEach(function (btn) {
+        var h = btn.getAttribute('data-product-handle');
+        var active = handles.indexOf(h) !== -1;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        var lbl = btn.querySelector('[data-ht-wishlist-label]');
+        if (lbl) lbl.textContent = active ? 'Saved in wishlist' : 'Add to wishlist';
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-ht-wishlist-toggle]') : null;
+      if (!btn) return;
+      var handle = btn.getAttribute('data-product-handle');
+      if (!handle) return;
+      var handles = read();
+      var idx = handles.indexOf(handle);
+      if (idx === -1) handles.push(handle);
+      else handles.splice(idx, 1);
+      write(handles);
+      syncAll();
+      window.dispatchEvent(new CustomEvent('ht:wishlist-change', {
+        detail: { handles: handles, count: handles.length }
+      }));
+    });
+
+    window.addEventListener('ht:wishlist-change', syncAll);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncAll);
+    else syncAll();
+  })();
+  </script>
+{%- endif -%}

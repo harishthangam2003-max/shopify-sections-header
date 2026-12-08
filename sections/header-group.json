@@ -1,0 +1,94 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Header",
+  "type": "header",
+  "sections": {
+    "ht-header": {
+      "type": "ht-header",
+      "blocks": {
+        "catalog_mega": {
+          "type": "menu_item_style",
+          "settings": {
+            "menu_item_title": "Catalog",
+            "display_type": "mega_products",
+            "max_columns": 4,
+            "products_limit": 4,
+            "show_product_price": true,
+            "show_product_vendor": false,
+            "products_cta_label": "Shop all",
+            "products_cta_link": "/collections/all"
+          }
+        },
+        "shop_mega": {
+          "type": "menu_item_style",
+          "settings": {
+            "menu_item_title": "Shop",
+            "display_type": "mega_products",
+            "max_columns": 4,
+            "products_limit": 4,
+            "show_product_price": true,
+            "show_product_vendor": false,
+            "products_cta_label": "Shop all",
+            "products_cta_link": "/collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "catalog_mega",
+        "shop_mega"
+      ],
+      "settings": {
+        "layout_style": "logo_left_inline",
+        "logo_position": "left",
+        "header_width": "page",
+        "sticky_behavior": "scroll_up",
+        "transparent_home": false,
+        "shrink_on_scroll": true,
+        "show_announcement": true,
+        "announcement_text": "Free shipping on orders over $100",
+        "announcement_link": "",
+        "announcement_bg": "#111111",
+        "announcement_text_color": "#ffffff",
+        "announcement_dismissible": true,
+        "logo_width_desktop": 140,
+        "logo_width_mobile": 110,
+        "menu": "main-menu",
+        "mega_max_columns": 4,
+        "show_search": true,
+        "show_account": true,
+        "show_wishlist": true,
+        "wishlist_page": "",
+        "show_cart": true,
+        "cart_behavior": "drawer",
+        "free_shipping_threshold": 100,
+        "show_localization": true,
+        "color_bg": "#ffffff",
+        "color_text": "#111111",
+        "color_hover": "#555555",
+        "color_badge_bg": "#111111",
+        "color_badge_text": "#ffffff",
+        "color_border": "#e5e5e5",
+        "nav_font_size": 14,
+        "mobile_nav_font_size": 16,
+        "padding_desktop": 16,
+        "padding_mobile": 12,
+        "show_border_bottom": true,
+        "shadow_on_scroll": true,
+        "icon_size": 20,
+        "icon_style": "outline",
+        "hover_animation": "underline"
+      }
+    }
+  },
+  "order": [
+    "ht-header"
+  ]
+}
